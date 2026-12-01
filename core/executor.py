@@ -63,7 +63,7 @@ def run_scan(command: list, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> dict:
             timeout=timeout
         )
     except FileNotFoundError:
-        raise Exception(
+        raise ExecutionError(
             "nmap is not installed or not found in the path"
             " Install it from https://nmap.org/download.html and try again"
         )
