@@ -79,7 +79,7 @@ def _has_admin_privileges() -> bool:
     system = platform.system()
     try:
         if system == "Windows":
-            return ctypes.windll.shell32.IsUserAdmin() != 0
+            return ctypes.windll.shell32.IsUserAnAdmin() != 0 # Checks if the user is an Windows Admin User.
         else:
             import os
             return os.geteuid() == 0
@@ -128,7 +128,8 @@ def build_command(scan_type: str, target: str, port_spec: str = None, timing: st
     we'll run it via subprocess with Shell=Disabled
 
     Returns the full argument list, e.g.:
-    ["nmap", "-sT", "-p", "1-1000", "-T3", "192.168.1.10"]
+     {"command": ["nmap", "-sT", "-p", "1-1000", "-T3", "192.168.1.10"],
+     "downgraded": False}
     :param scan_type:
     :param target:
     :param port_spec:
